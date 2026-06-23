@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gerador de Senhas</title>
+    <style>
+        body{
+            font-family: Arial;
+            text-align:center;
+            margin-top:50px;
+        }
+
+        input{
+            width:300px;
+            padding:10px;
+        }
+
+        button{
+            padding:10px;
+            margin:5px;
+        }
+
+        #forca{
+            margin-top:10px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Gerador de Senhas</h2>
+
+<input type="text" id="senha" readonly>
+<br><br>
+
+<button onclick="gerarSenha()">Gerar Senha</button>
+<button onclick="copiarSenha()">Copiar</button>
+
+<div id="forca"></div>
+
+<script>
+
+function gerarSenha() {
+    const caracteres =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*";
+
+    let senha = "";
+
+    for(let i=0;i<12;i++){
+        senha += caracteres.charAt(
+            Math.floor(Math.random()*caracteres.length)
+        );
+    }
+
+    document.getElementById("senha").value = senha;
+
+    verificarForca(senha);
+}
+
+function copiarSenha(){
+    const campo = document.getElementById("senha");
+
+    campo.select();
+    document.execCommand("copy");
+
+    alert("Senha copiada!");
+}
+
+function verificarForca(senha){
+
+    let forca = 0;
+
+    if(senha.length >= 8) forca++;
+    if(/[A-Z]/.test(senha)) forca++;
+    if(/[0-9]/.test(senha)) forca++;
+    if(/[!@#$%&*]/.test(senha)) forca++;
+
+    const texto = document.getElementById("forca");
+
+    if(forca <= 2){
+        texto.innerHTML = "Senha Fraca";
+        texto.style.color = "red";
+    }
+    else if(forca == 3){
+        texto.innerHTML = "Senha Média";
+        texto.style.color = "orange";
+    }
+    else{
+        texto.innerHTML = "Senha Forte";
+        texto.style.color = "green";
+    }
+}
+
+</script>
+
+</body>
+</html>
